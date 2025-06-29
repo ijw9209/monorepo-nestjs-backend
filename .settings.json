@@ -1,0 +1,10 @@
+{
+  "javascript.format.enable": true,
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": false,
+  "git.ignoreLimitWarning": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true,
+    "source.fixAll.tslint": true
+  }
+}

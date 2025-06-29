@@ -1,0 +1,5 @@
+export enum DATABASE_SOURCE {
+  TEST_DATASOURCE = 'TEST_DATASOURCE',
+}
+
+export const CONST_DATABASE_SOURCE = Object.values(DATABASE_SOURCE);
