@@ -1,0 +1,65 @@
+export class BaseDto<T> {
+  constructor(partial?: unknown, deep = false) {
+    partial &&
+      Object.keys(partial).map((key) => {
+        if (partial[key] !== undefined) {
+          if (deep) {
+            this[key] = partial[key];
+          } else {
+            if (!(partial[key] instanceof BaseDto)) {
+              this[key] = partial[key];
+            }
+          }
+        }
+      });
+    return this;
+  }
+
+  /**
+   * DTO 에서 속성 추가
+   * @param partial
+   * @param deep
+   */
+  setAttribute(partial: unknown, deep = false): this {
+    partial &&
+      Object.keys(partial).map((key) => {
+        if (partial[key] !== undefined) {
+          if (deep) {
+            this[key] = partial[key];
+          } else {
+            if (!(partial[key] instanceof BaseDto)) {
+              this[key] = partial[key];
+            }
+          }
+        }
+      });
+    return this;
+  }
+
+  /**
+   * dto 에서 속성제거
+   * @param property
+   * @returns
+   */
+  exclude(property: string | { [x: string]: string[] }): this {
+    if (property) {
+      if (typeof property === 'object') {
+        Object.keys(property).forEach((k) => {
+          if (typeof this[k] === 'object') {
+            Object.keys(this[k]).forEach((k2) => {
+              delete this[k][k2];
+            });
+          }
+        });
+      } else {
+        delete this[property];
+      }
+    }
+    return this;
+  }
+
+  clone(): T {
+    const type = Object.create(this);
+    return Object.assign(type, this);
+  }
+}
