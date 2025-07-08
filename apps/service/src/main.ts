@@ -1,3 +1,6 @@
+//이러면 .env 파일을 읽을수 있음
+import * as dotenv from 'dotenv';
+dotenv.config();
 import { NestFactory } from '@nestjs/core';
 import { ServiceModule } from './service.module';
 
